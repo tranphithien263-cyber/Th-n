@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THIEN SYSTEM - PREMIUM</title>
+    <script src="https://cdn.jsdelivr.net/npm/@fingerprintjs/fingerprintjs@3/dist/fp.min.js"></script>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+        
+        body {
+            background-color: #050505; color: #fff; min-height: 100vh; padding: 20px;
+            background-image: url('https://cdn.phototourl.com/anon/2026-12-13-b59226b9-46d0-418f-b83b-e4ea8e53ded9.gif');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: -1; }
+
+        #splash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.5s; }
+        #splash img { width: 80%; max-width: 400px; }
+
+        #login-box { background: rgba(10, 15, 12, 0.9); border: 1px solid #00ff88; border-radius: 20px; width: 100%; max-width: 400px; padding: 30px; box-shadow: 0 0 40px rgba(0, 255, 136, 0.2); backdrop-filter: blur(10px); text-align: center; margin-bottom: 20px;}
+        .logo-text { font-size: 28px; font-weight: 900; color: #fff; text-transform: uppercase; text-shadow: 0 0 15px #00ff88; margin-bottom: 10px;}
+        .logo-text span { color: #00ff88; }
+        .device-id { font-size: 10px; color: #888; margin-bottom: 15px; word-break: break-all; }
+        
+        input[type="text"] { width: 100%; padding: 15px; background: #000; border: 1px solid #333; color: #00ff88; border-radius: 8px; margin-bottom: 15px; text-align: center; font-weight: bold; text-transform: uppercase; outline: none; }
+        .btn { width: 100%; padding: 15px; background: #00ff88; color: #000; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; text-transform: uppercase; font-size: 16px; }
+        .error { color: #ff3333; font-size: 13px; margin-top: 10px; font-weight: bold; min-height: 15px; }
+
+        .contact-box { background: rgba(10, 15, 12, 0.9); border: 1px solid #333; border-radius: 12px; width: 100%; max-width: 400px; padding: 15px; text-align: center; }
+        .contact-box h3 { color: #00ff88; font-size: 16px; margin-bottom: 10px; }
+        .contact-box img { width: 100%; max-width: 250px; border-radius: 8px; border: 1px solid #00ff88; margin-bottom: 10px; }
+        .contact-box p { color: #fff; font-weight: bold; font-size: 14px; }
+
+        #tool-box { display: none; width: 100%; max-width: 420px; background: rgba(15, 20, 25, 0.95); border-radius: 20px; border: 1px solid #333; padding: 20px; box-shadow: 0 0 30px rgba(0,0,0,0.5); backdrop-filter: blur(10px); margin-bottom: 20px;}
+        .section { margin-bottom: 25px; }
+        .section-header { color: #00aaff; font-size: 12px; font-weight: bold; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; }
+        .section-title { font-size: 16px; font-weight: bold; color: #fff; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+        
+        .source-box { border: 1px dashed #00aaff; border-radius: 10px; padding: 30px; text-align: center; cursor: pointer; background: rgba(0, 170, 255, 0.05); transition: 0.3s; }
+        .source-box:hover { background: rgba(0, 170, 255, 0.1); }
+        .file-info { color: #00ff88; font-size: 12px; margin-top: 10px; font-weight: bold; word-break: break-all; }
+
+        .preset-btn { display: flex; align-items: center; gap: 15px; background: #111a22; border: 1px solid #223344; padding: 15px; border-radius: 10px; cursor: pointer; margin-bottom: 10px; transition: 0.3s; }
+        .preset-btn:hover { border-color: #00aaff; background: #16222e; }
+        .preset-icon { font-size: 24px; }
+        .preset-text { text-align: left; }
+        .preset-title { color: #fff; font-weight: bold; font-size: 14px; text-transform: uppercase; }
+        .preset-sub { color: #668899; font-size: 12px; margin-top: 3px; }
+        
+        .btn-download { display: none; width: 100%; padding: 16px; background: linear-gradient(90deg, #00ff88, #00cc66); color: #000; border: none; border-radius: 10px; font-size: 16px; font-weight: 900; text-transform: uppercase; cursor: pointer; margin-top: 15px; text-align: center; text-decoration: none; box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3); }
+        
+        input[type="file"] { display: none; }
+    </style>
+</head>
+<body>
+
+<div id="splash"><img src="https://cdn.phototourl.com/anon/2026-12-13-365970ad-c8a7-40de-9fb6-d2e57c8254ab.gif"></div>
+
+<div id="login-box">
+    <div class="logo-text">THIEN <span>MOD</span></div>
+    <div class="device-id" id="deviceIdDisplay">ID Thiết bị: Đang tải...</div>
+    <input type="text" id="keyInput" placeholder="NHẬP KEY BẢN QUYỀN...">
+    <button class="btn" onclick="checkKey()">XÁC THỰC KEY</button>
+    <div class="error" id="errorMsg"></div>
+</div>
+
+<div class="contact-box" id="contact-box">
+    <h3>MUA KEY LIÊN HỆ ZALO</h3>
+    <img src="https://cdn.phototourl.com/member/2026-12-13-3ed6d4bc-1f6b-459b-bc95-cbffabda2a6f.jpg" alt="QR Zalo">
+    <p>SĐT: 84355799773</p>
+</div>
+
+<div id="tool-box">
+    <div class="section">
+        <div class="section-header">01 / SOURCE</div>
+        <div class="section-title">📁 Chọn file gốc</div>
+        <div class="source-box" onclick="document.getElementById('fileInput').click()">
+            <div style="font-size: 24px; color: #00aaff; margin-bottom: 10px;">📄</div>
+            <div style="font-weight: bold;">Chọn file gốc</div>
+            <div id="fileInfo" class="file-info">Chưa chọn file</div>
+        </div>
+        <input type="file" id="fileInput" onchange="handleFileSelect(event)">
+    </div>
+
+    <div class="section">
+        <div class="section-header">02 / PRESETS</div>
+        <div class="section-title">📦 NẠP MẪU HEX</div>
+        
+        <div class="preset-btn" onclick="patchFeature('Aimlock')">
+            <div class="preset-icon">🎯</div>
+            <div class="preset-text"><div class="preset-title">AIMLOCK</div><div class="preset-sub">Ghim đầu địch (0x7148)</div></div>
+        </div>
+
+        <div class="preset-btn" onclick="patchFeature('AimBung')">
+            <div class="preset-icon">🛰️</div>
+            <div class="preset-text"><div class="preset-title">AIM BỤNG</div><div class="preset-sub">Ghim thân địch (0x7148)</div></div>
+        </div>
+
+        <div class="preset-btn" onclick="patchFeature('MagicBullet')">
+            <div class="preset-icon">✨</div>
+            <div class="preset-text"><div class="preset-title">MAGIC BULLET</div><div class="preset-sub">Đạn xuyên tường (0x7148)</div></div>
+        </div>
+
+        <div class="preset-btn" onclick="patchFeature('AimDrag')">
+            <div class="preset-icon">💥</div>
+            <div class="preset-text"><div class="preset-title">AIM DRAG</div><div class="preset-sub">Kéo tâm bắn (0x7148)</div></div>
+        </div>
+
+        <div class="preset-btn" onclick="patchFeature('DauXuongCu')">
+            <div class="preset-icon">👤</div>
+            <div class="preset-text"><div class="preset-title">ĐẦU XUỐNG CU</div><div class="preset-sub">Patch 2 địa chỉ (0x6F30, 0xA128)</div></div>
+        </div>
+
+        <div class="preset-btn" onclick="patchFeature('AimNeck')">
+            <div class="preset-icon">🦒</div>
+            <div class="preset-text"><div class="preset-title">AIM NECK</div><div class="preset-sub">Ghim cổ (0x7148)</div></div>
+        </div>
+
+        <div class="preset-btn" onclick="patchFeature('AimNeckNguc')">
+            <div class="preset-icon">🫁</div>
+            <div class="preset-text"><div class="preset-title">AIM NECK + NGỰC</div><div class="preset-sub">Ghim cổ và ngực (0x7148)</div></div>
+        </div>
+
+        <div class="preset-btn" onclick="patchFeature('AimCoDai')">
+            <div class="preset-icon">🦕</div>
+            <div class="preset-text"><div class="preset-title">AIM CỔ DÀI</div><div class="preset-sub">Patch 3 địa chỉ (0x6F30, 0x7648, 0xA218)</div></div>
+        </div>
+    </div>
+
+    <a id="downloadBtn" class="btn-download">TẢI FILE ĐÃ PATCH</a>
+</div>
+
+<script>
+    const API_URL = "https://nhien-api.onrender.com"; 
+    
+    // MÃ HEX CỦA TỪNG CHỨC NĂNG (Patch đơn)
+    const _0x4a2b = {
+        'Aimlock': "31 69 74 EB 45 46 9F BE 55 DC 98 BD BD 37 06 B6 00 00 00 00 BF B2 2F 3F 43 32 73 36 66 03 7B 35 76 1C C7 3F 76 1C C7 3F 76 1C C7 3F 10 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 00 00 00 00 23 AA A6 B8 B2 F7 1F A4",
+        'AimBung': "31 69 74 EB 07 91 5A BC 0A 57 66 BB 1E 21 48 BA 2A C2 CF 3B EE A3 42 40 E8 B1 17 3D E3 99 7F 3F 72 1C C7 3F 72 1C C7 3F 72 1C C7 3F 10 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 00 00 00 00 23 AA A6 B8 B2 F7 1F A4",
+        'MagicBullet': "31 69 74 EB 17 0E 74 3F EA 5B 66 BB 10 04 48 BA C6 BF CF 3B 0D FC 28 3D 03 B2 17 BD E5 99 7F 3F 00 00 20 41 00 00 60 41 00 00 20 41 0F 00 00 00 62 6F 6E 65 5F 53 70 69 6E 65 31 00 00 00 00 00 23 AA A6 B8 B2 F7 1F A4",
+        'AimDrag': "31 69 74 EB 89 29 C5 BE 16 DC 98 BD BB 82 97 B4 00 00 00 00 BF B2 2F 3F 43 32 73 36 66 03 7B 35 72 1C C7 3F 72 1C C7 3F 72 1C C7 3F 10 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 00 00 00 00 23 AA A6 B8 B2 F7 1F A4",
+        'AimNeck': "31 69 74 EB BD 7D 7A BE 66 8E 81 BB 14 FE CC B1 00 00 00 00 AF EC 2B 40 BD 37 06 B7 93 1A 5A B7 00 00 C0 3F 00 00 C0 3F 00 00 C0 3F 10 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 00 00 00 00 23 AA A6 B8 B2 F7 1F A4",
+        'AimNeckNguc': "31 69 74 EB 48 01 52 BE A0 E1 0D 3D BD 37 06 B6 00 00 00 00 AF EC 6B 40 B5 FE 16 B7 82 A8 7B B7 52 06 9E 3F 52 06 9E 3F 52 06 9E 3F 10 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 00 00 00 00 23 AA A6 B8 B2 F7 1F A4"
+    };
+
+    // ĐỊA CHỈ PATCH (Mảng, vì có nút patch nhiều địa chỉ)
+    const PATCH_ADDRESSES = {
+        'Aimlock': [0x7148],
+        'AimBung': [0x7148],
+        'MagicBullet': [0x7148],
+        'AimDrag': [0x7148],
+        'AimNeck': [0x7148],
+        'AimNeckNguc': [0x7148],
+        'DauXuongCu': [0x6F30, 0xA128],
+        'AimCoDai': [0x6F30, 0x7648, 0xA218]
+    };
+
+    // MÃ HEX DÀNH CHO CÁC NÚT PATCH NHIỀU ĐỊA CHỈ
+    const MULTI_HEX = {
+        'DauXuongCu': [
+            "30 00 00 00 05 5E 56 BD 42 60 65 3C CE 72 8A BD CF 28 B8 AA 15 EB A8 B4 23 53 E8 3D F5 58 7E 3F 14 AE 87 3F 71 3D CA 3E 3D 0A A7 3F 09 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 6E 78 21 82 24 1A 56 78 DC 2C 3B BD B8 BE 92 BB C2 31 A4 BC 30 7F D3 3C A5 5A B0 BD 8D 93 0F BE 9A 6C 7C 3F FF FF 7F 3F 01 00 80 3F 00 00 80 3F 13 00 00 00",
+            "00 00 00 00 2B 00 00 00 A4 FC 1E BD 66 8E 81 BB B8 FE CC B1 56 31 38 AA AC 5D 6A B4 89 2B A1 3D C0 34 7F 3F 00 00 80 3F 00 00 80 3F 00 00 80 3F 09 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 6E 78 21 82 A1 58 C3 05 75 C3 DF BD F5 48 CD B8 D7 43 95 AF 21 0A 19 AA 8B CE 33 B4 8A 4C 77 3D 72 88 7F 3F 00 00 80 3F 00 00 80 3F 00 00 80 3F 0B 00 00 00"
+        ],
+        'AimCoDai': [
+            "30 00 00 00 C2 C3 36 BD 66 8E 81 BB 14 FE CC B1 CF 28 B8 AA 15 EB A8 B4 23 53 E8 3D F5 58 7E 3F FE FF 7F 3F FE FF 7F 3F 00 00 80 3F 09 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 6E 78 21 82 A1 58 C3 05 DC 2C 3B BD B8 BE 92 BB C2 31 A4 BC 30 7F D3 3C A5 5A B0 BD 8D 93 0F BE 9A 6C 7C 3F FF FF 7F 3F 01 00 80 3F 00 00 80 3F 13 00 00 00",
+            "D6 2D 8B 29 73 4E D6 34 CB 5F 13 BE BA 55 7D 3F 00 00 80 3F 00 00 80 3F 00 00 80 3F 09 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 A1 58 C3 05 4F 2D 28 94 E1 2C 3B BD B8 BE 92 BB C1 31 A4 3C 31 7F D3 BC A5 5A B0 3D 8D 93 0F BE 9A 6C 7C 3F FF FF 7F 3F 02 00 80 3F 01 00 80 3F 12 00 00 00",
+            "00 00 00 00 2B 00 00 00 A4 FC 1E BD 66 8E 81 BB B8 FE CC B1 56 31 38 AA AC 5D 6A B4 89 2B A1 3D C0 34 7F 3F 00 00 80 3F 00 00 80 3F 00 00 80 3F 09 00 00 00 62 6F 6E 65 5F 48 65 61 64 00 00 00 6E 78 21 82 A1 58 C3 05 75 C3 DF BD F5 48 CD B8 D7 43 95 AF 21 0A 19 AA 8B CE 33 B4 8A 4C 77 3D 72 88 7F 3F 00 00 80 3F 00 00 80 3F 00 00 80 3F 0B 00 00 00"
+        ]
+    };
+
+    let deviceFingerprint = null;
+    let currentKey = "";
+    let currentFileBuffer = null;
+    let currentFileName = "";
+    let checkInterval = null;
+
+    // Phạt nhập sai
+    function getPenalty() { return JSON.parse(localStorage.getItem("THIEN_PENALTY")) || { fails: 0, lockUntil: 0 }; }
+    function setPenalty(data) { localStorage.setItem("THIEN_PENALTY", JSON.stringify(data)); }
+    function getTimeRemaining(ms) {
+        const m = Math.floor(ms / 60000); const h = Math.floor(m / 60); const d = Math.floor(h / 24);
+        if (d > 0) return `${d} ngày`; if (h > 0) return `${h} giờ`; return `${m} phút`;
+    }
+
+    (async () => {
+        try {
+            const fpPromise = FingerprintJS.load();
+            const fp = await fpPromise;
+            const result = await fp.get();
+            deviceFingerprint = result.visitorId;
+            document.getElementById('deviceIdDisplay').innerText = "ID Thiết bị: " + deviceFingerprint;
+            
+            const savedKey = localStorage.getItem("THIEN_AUTO_LOGIN");
+            if (savedKey) {
+                document.getElementById('keyInput').value = savedKey;
+                checkKey(true);
+            }
+        } catch (e) { document.getElementById('deviceIdDisplay').innerText = "ID Thiết bị: Lỗi"; }
+    })();
+
+    async function checkKey(isAutoLogin = false) {
+        const keyInput = document.getElementById('keyInput').value.trim().toUpperCase();
+        const errorMsg = document.getElementById('errorMsg');
+        
+        if (!keyInput) return errorMsg.innerText = "Vui lòng nhập Key!";
+        if (!keyInput.startsWith("THIEN")) return errorMsg.innerText = "Key phải bắt đầu bằng THIEN!";
+        if (!deviceFingerprint) return errorMsg.innerText = "Đang lấy mã thiết bị, chờ xíu...";
+
+        const penalty = getPenalty();
+        if (Date.now() < penalty.lockUntil) {
+            return errorMsg.innerText = `Bị khóa nhập Key. Thử lại sau: ${getTimeRemaining(penalty.lockUntil - Date.now())}`;
+        }
+
+        errorMsg.innerText = "Đang kiểm tra...";
+        
+        try {
+            const res = await fetch(`${API_URL}/auth`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ key: keyInput, fingerprint: deviceFingerprint })
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                currentKey = keyInput;
+                localStorage.setItem("THIEN_AUTO_LOGIN", currentKey);
+                setPenalty({ fails: 0, lockUntil: 0 });
+                
+                document.getElementById('login-box').style.display = 'none';
+                document.getElementById('contact-box').style.display = 'none';
+                document.getElementById('tool-box').style.display = 'block';
+                
+                if (checkInterval) clearInterval(checkInterval);
+                checkInterval = setInterval(checkKeyStatus, 10000); 
+            } else {
+                if (isAutoLogin) { localStorage.removeItem("THIEN_AUTO_LOGIN"); return; }
+                
+                penalty.fails += 1;
+                let lockTime = 0;
+                if (penalty.fails === 5) lockTime = 10 * 60 * 1000;
+                else if (penalty.fails === 6) lockTime = 3 * 60 * 60 * 1000;
+                else if (penalty.fails === 7) lockTime = 24 * 60 * 60 * 1000;
+                else if (penalty.fails === 8) lockTime = 30 * 24 * 60 * 60 * 1000;
+                else if (penalty.fails >= 9) lockTime = 9999999999999;
+
+                penalty.lockUntil = Date.now() + lockTime;
+                setPenalty(penalty);
+
+                if (penalty.fails >= 5) {
+                    errorMsg.innerText = `Sai Key (${penalty.fails}/5). Đã khóa nhập trong ${getTimeRemaining(lockTime)}!`;
+                } else {
+                    errorMsg.innerText = `Sai Key (${penalty.fails}/5). Còn ${5 - penalty.fails} lần thử.`;
+                }
+            }
+        } catch (e) { errorMsg.innerText = "Lỗi kết nối Server! Đợi 30s khởi động lại rồi thử."; }
+    }
+
+    async function checkKeyStatus() {
+        if (!currentKey) return;
+        try {
+            const res = await fetch(`${API_URL}/auth`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ key: currentKey, fingerprint: deviceFingerprint })
+            });
+            const data = await res.json();
+            if (!data.success) {
+                clearInterval(checkInterval);
+                alert("⚠️ " + data.message);
+                localStorage.removeItem("THIEN_AUTO_LOGIN");
+                document.getElementById('login-box').style.display = 'block';
+                document.getElementById('contact-box').style.display = 'block';
+                document.getElementById('tool-box').style.display = 'none';
+                document.getElementById('errorMsg').innerText = data.message;
+                document.getElementById('keyInput').value = "";
+                currentKey = "";
+            }
+        } catch(e) {}
+    }
+
+    function handleFileSelect(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        currentFileName = file.name;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            currentFileBuffer = e.target.result;
+            document.getElementById('fileInfo').innerText = `Đã nạp: ${file.name} (${(file.size/1024).toFixed(2)} KB)`;
+            document.getElementById('downloadBtn').style.display = 'none';
+        };
+        reader.readAsArrayBuffer(file); 
+    }
+
+    function patchFeature(featureName) {
+        if (!currentFileBuffer) return alert("Vui lòng chọn file gốc trước!");
+        
+        const addresses = PATCH_ADDRESSES[featureName];
+        if (!addresses) return alert("Lỗi: Không tìm thấy địa chỉ Patch!");
+
+        try {
+            const fileBytes = new Uint8Array(currentFileBuffer);
+            
+            for (let i = 0; i < addresses.length; i++) {
+                const address = addresses[i];
+                let hexStr = "";
+                if (MULTI_HEX[featureName]) hexStr = MULTI_HEX[featureName][i];
+                else if (_0x4a2b[featureName]) hexStr = _0x4a2b[featureName];
+
+                if (!hexStr) continue;
+
+                const patchBytes = new Uint8Array(hexStr.replace(/\s+/g, '').match(/.{1,2}/g).map(byte => parseInt(byte, 16)));
+
+                if (address + patchBytes.length > fileBytes.length) {
+                    return alert(`Lỗi: Địa chỉ ${address.toString(16)} vượt quá dung lượng file!`);
+                }
+
+                for (let j = 0; j < patchBytes.length; j++) {
+                    fileBytes[address + j] = patchBytes[j];
+                }
+            }
+
+            const patchedBlob = new Blob([fileBytes], { type: 'application/octet-stream' });
+            const downloadUrl = URL.createObjectURL(patchedBlob);
+            
+            const a = document.getElementById('downloadBtn');
+            a.href = downloadUrl;
+            a.download = currentFileName; 
+            a.style.display = 'block';
+            a.innerText = `TẢI FILE ĐÃ PATCH (${featureName.toUpperCase()})`;
+
+            alert(`✅ PATCH ${featureName.toUpperCase()} THÀNH CÔNG!`);
+        } catch (error) { alert("❌ LỖI: " + error.message); }
+    }
+
+    setTimeout(() => {
+        const splash = document.getElementById('splash');
+        splash.style.opacity = '0';
+        setTimeout(() => splash.style.display = 'none', 500);
+    }, 2000);
+</script>
+</body>
+</html>
